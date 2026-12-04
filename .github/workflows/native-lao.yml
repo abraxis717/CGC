@@ -16,14 +16,22 @@ jobs:
         include:
           - compiler: gcc
             variant: debug
+            build_type: Debug
             flags: "-Wall -Wextra -Werror"
             sanitized: "OFF"
           - compiler: clang
             variant: debug
+            build_type: Debug
+            flags: "-Wall -Wextra -Werror"
+            sanitized: "OFF"
+          - compiler: gcc
+            variant: release
+            build_type: Release
             flags: "-Wall -Wextra -Werror"
             sanitized: "OFF"
           - compiler: gcc
             variant: asan-ubsan
+            build_type: Debug
             flags: "-Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer"
             sanitized: "ON"
     steps:
@@ -33,7 +41,7 @@ jobs:
       - name: Configure
         run: >-
           cmake -S . -B "${{ runner.temp }}/cgc-lao-build"
-          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
           -DCMAKE_C_COMPILER=${{ matrix.compiler }}
           -DCMAKE_C_FLAGS="${{ matrix.flags }}"
           -DBUILD_TESTING=ON
